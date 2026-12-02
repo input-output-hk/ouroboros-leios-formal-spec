@@ -77,11 +77,20 @@ record LeiosState : Type where
         {- PendingQuery: the certificate query awaiting an answer, if any -}
         PendingQuery : Maybe EBRef
         PubKeys      : List PubKey
+        {- Successful validation answers, keyed by EB and selected chain.
+           The protocol adapter is the only writer in a connected node. -}
+        Validated    : List (EBRef × List Hash)
 
   -- An empty chain has a dummy tip that announces no EB.
   currentRB : RankingBlock
   currentRB = maybe (λ x → x) (record { txsOrEbCert = inj₁ [] ; announcedEB = nothing })
                 (L.last RBs)
+
+  validationContext : List Hash
+  validationContext = L.map hash RBs
+
+  validityChecked : EndorserBlock → Type
+  validityChecked eb = (getEBRef eb , validationContext) ∈ˡ Validated
 
   EBs : List EndorserBlock
   EBs = map proj₂ EBs'
@@ -152,6 +161,7 @@ initLeiosState V SD pks = record
   ; Upkeep-Stage = ∅
   ; PendingQuery = nothing
   ; PubKeys      = pks
+  ; Validated    = []
   }
 
 stake' : PoolID → LeiosState → ℕ

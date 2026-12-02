@@ -39,6 +39,11 @@ Key registration abstraction
 ```agda
 open import Leios.KeyRegistration
 ```
+Ledger-independent validation interface
+```agda
+import Leios.Validation.Interface
+import Leios.Validation.Functionality
+```
 Project specific prelude
 ```agda
 open import Leios.Prelude
@@ -66,6 +71,9 @@ open import Leios.VRF
 Linear Leios specification
 ```agda
 open import Leios.Linear
+import Leios.Linear.WithValidation
+import Leios.Linear.WithValidation.Connected
+import Leios.Linear.WithValidation.Test
 ```
 Progress of the Linear Leios node: enough traces exist for the invariants to
 say something

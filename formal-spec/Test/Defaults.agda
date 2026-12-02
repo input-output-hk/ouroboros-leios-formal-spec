@@ -296,8 +296,6 @@ d-SpecStructure = record
       ; BM                        = d-BaseFunctionality
       ; K'                        = d-KeyRegistration
       ; KF                        = d-KeyRegistrationFunctionality
-      ; isValidityChecked         = λ _ _ → ⊤
-      ; isValidityChecked?        = λ _ _ → yes tt
       ; inCommittee               = λ _ _ → ⊤
       ; inCommittee?              = λ _ _ → yes tt
       }
