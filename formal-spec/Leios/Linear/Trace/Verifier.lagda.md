@@ -557,8 +557,8 @@ module _
       with ¿ LeiosState.slot s ≤ slotNumber eb + 3 * Lhdr + Lvote ¿
     ... | no ¬p = printf "%u : Err-VT-Role-premises: ¬ ((LeiosState.slot s) ≤ slotNumber eb + 3 * Lhdr + Lvote)" (LeiosState.slot s)
     ... | yes p
-      with ¿ isValidityChecked (LeiosState.slot s) eb ¿
-    ... | no ¬p = printf "%u : Err-VT-Role-premises: EB validation not completed (isValidityChecked)" (LeiosState.slot s)
+      with ¿ LeiosState.validityChecked s eb ¿
+    ... | no ¬p = printf "%u : Err-VT-Role-premises: EB validation not completed for the current chain context" (LeiosState.slot s)
     ... | yes p
       with ¿ EndorserBlockOSig.txs eb ≢ [] ¿
     ... | no ¬p = printf "%u : Err-VT-Role-premises: No transactions in EB" (LeiosState.slot s)

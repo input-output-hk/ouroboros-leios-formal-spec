@@ -55,14 +55,6 @@ record SpecStructure : Type₂ where
   module K   = KeyRegistrationAbstract.Functionality KF
   module FFD = FFDAbstract.Functionality FFD'
 
-  -- Whether validation of the given EB has completed by the given slot.
-  -- Validation latency is a property of the node and its environment, not
-  -- of the EB alone, so the spec only assumes an observable completion
-  -- predicate (monotone in the slot in intended instantiations).
-  -- Eventually to be provided by an asynchronous validation functionality
-  -- (Valid/Invalid/InProgress with bounded InProgress).
-  field isValidityChecked  : ℕ → EndorserBlock → Type
-        isValidityChecked? : ∀ n eb → Dec (isValidityChecked n eb)
 ```
 Voting-committee membership is the ledger's: the Dijkstra-era ledger
 specification (formal-ledger-specifications, `Ledger.Dijkstra.Specification.Leios`)

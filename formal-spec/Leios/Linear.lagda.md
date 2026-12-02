@@ -171,7 +171,7 @@ CanVote s eb ebHash slot' = let open LeiosState s in
   × slot' ≤ slotNumber eb + Lhdr
   × slotNumber eb + 3 * Lhdr ≤ slot
   × slot ≤ slotNumber eb + 3 * Lhdr + Lvote
-  × isValidityChecked slot eb
+  × validityChecked eb
   × EndorserBlockOSig.txs eb ≢ []
   × inCommittee SD id
   -- Committee membership is the ledger's; signing also needs a registered key
@@ -380,9 +380,6 @@ LinearLeios .Machine.stepRel = _-⟦_/_⟧⇀_
 instance
   Dec-isValid : ∀ {s x} → isValid s x ⁇
   Dec-isValid {s} {x} = ⁇ isValid? s x
-
-  Dec-isValidityChecked : ∀ {n eb} → isValidityChecked n eb ⁇
-  Dec-isValidityChecked {n} {eb} = ⁇ isValidityChecked? n eb
 
   Dec-inCommittee : ∀ {sd p} → inCommittee sd p ⁇
   Dec-inCommittee {sd} {p} = ⁇ inCommittee? sd p

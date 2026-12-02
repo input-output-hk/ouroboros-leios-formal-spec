@@ -90,7 +90,12 @@ the node ignores incoming votes (see `upd`), so it only illustrates diffusion.
     s₀ = initLeiosState tt stakeDistribution ((fzero , tt) ∷ (fsuc fzero , tt) ∷ [])
 
     s₁₀₀ : LeiosState
-    s₁₀₀ = record s₀ { slot = 100 ; ToPropose = 0 ∷ 1 ∷ 2 ∷ [] }
+    -- This tests the bare core, with a successful validation answer supplied
+    -- as fixture state. WithValidation tests exercise how that state is
+    -- obtained through the service rather than assuming it.
+    s₁₀₀ = record s₀
+      { slot = 100 ; ToPropose = 0 ∷ 1 ∷ 2 ∷ []
+      ; Validated = (hash EB₁ , hash RB₀ ∷ hash RB₁ ∷ []) ∷ [] }
 ```
 ### Build a test trace
 ```agda
